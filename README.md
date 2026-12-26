@@ -3,86 +3,100 @@
 All translation text is externalized — no modding tools required.
 Just open a text file, edit, save, and reload.
 
-> This guide applies to the **Wife's Bedroom Multilanguage Mod V2.2** by MrHiXl.
-> Supported game versions: 1.1.0.1 / 1.2.0.1 / 1.4.0.4 / 1.4.0.5 / 1.4.0.6
+> This guide applies to the **Wife's Bedroom Multilanguage Mod V2.4** by MrHiXl.
+> Supported game versions: 1.5.0.10 / 1.4.0.6 / 1.4.0.5 / 1.4.0.4 / 1.2.0.1 / 1.1.0.1
 
 ---
 
 ## 1. Interface Text (Buttons, Settings, Menus)
 
-All menu labels, button names, and setting strings are in the `language/` folder inside your game directory.
+In version **1.5.0.10**, all menu labels, button names, and setting strings are in per-language folders inside `language/` in your game directory.
+
+Example paths:
+
+```text
+language/English (US)/lang.txt
+language/Russian/lang.txt
+language/French/lang.txt
+```
 
 **Steps:**
 1. Open your game folder and go to `language/`.
-2. Open the file for your language, e.g. `lang_russian.txt`, `lang_spanish.txt`.
-3. Edit the text to the **right** of the `=` sign. Never change the left side (it's a system key).
-   ```
-   btn_start=Start Game   →   btn_start=Let's Go!
+2. Open the folder for your language and edit `lang.txt`.
+3. Change only the text on the required line. Keep the line order and total number of lines unchanged — the game identifies strings by their position in this file.
+   ```text
+   Был выбран русский язык   →   Выбран русский язык
    ```
 4. Save the file.
-5. **Reload in-game:** On the title screen, click the language button (top-right corner) and reselect your language. Changes apply instantly.
+5. **Reload in-game:** On the title screen, click the language button (top-right corner) and select your language again. The interface and built-in dialogue reload immediately.
 
-> **Note:** `lang_english.txt` is always loaded first. All other files only override lines they define — missing lines fall back to English.
+> **Note:** The English values are the built-in fallback. Each translation is read positionally, so do not insert, remove, or reorder lines in `lang.txt`. The folder name is displayed in the language list and is also the persistent language ID.
 
 ---
 
 ## 2. Dialogue Text
 
-> [!NOTE]
-> **Versions 1.1.0.1 and 1.2.0.1** do not have a `dialogue/` folder.
-> All dialogue for those versions is inside `language/lang_*.txt`.
-> JSON dialogue editing only applies to versions **1.4.0.4, 1.4.0.5, and 1.4.0.6**.
+In version **1.5.0.10**, dialogue files are stored inside the corresponding language folder, for example `language/Russian/`.
 
-Dialogues are in the `dialogue/` folder, organized by language code (`en`, `ru`, `es`, etc.).
+Available files include:
+
+- `dialogue_bratty.json`
+- `dialogue_submissive.json`
+- `dialogue_tomboy.json`
+- `dialogue_bunny.json`
+- `dialogue_alien.json`
+- `dialogue_android.json`
+- `dialogue_clown.json`
+- `dialogue_slime.json`
+- `dialogue_priestess.json`
 
 **Steps:**
-1. Open `dialogue/` → find your language folder (e.g. `ru`, `es`, `fr`).
-2. Open the desired `.json` file:
-   - `dialogue_bratty.json`
-   - `dialogue_submissive.json`
-   - `dialogue_tomboy.json`
-   - `dialogue_bunny.json`
-   - `dialogue_alien.json`
-   - `dialogue_android.json`
-   - `dialogue_clown.json`
-   - `dialogue_slime.json`
-3. Edit the text inside the quotes. Follow JSON rules carefully:
+1. Open `language/` → your language folder → the desired `.json` file.
+2. Edit the text inside the quotes. Follow JSON rules carefully:
    - Do **not** delete quotes `"` or commas `,`
    - To use a quote inside text, write `\"` or use single quotes `'`
    ```json
    "hello": "Hi, honey!"   →   "hello": "Hey there!"
    ```
-4. Save the file.
-5. **Reload in-game:** Switch language away and back — dialogues reload instantly, no restart needed.
+3. Save the file.
+4. **Reload in-game:** Switch the language away and back. The active built-in character's dialogue is reloaded immediately — no restart or lover change is required.
 
 > [!WARNING]
 > If you see empty dialogue or the game freezes, check your JSON syntax at [jsonlint.com](https://jsonlint.com/). A missing quote or comma is the most common cause.
 
+> [!NOTE]
+> Older single-version patches may use a legacy layout (`language/lang_*.txt` or `dialogue/<code>/`). The JSON content and editing rules are the same; the folder location depends on the patch version.
+
 ---
 
-## 3. Livestream Chat Text
+## 3. Livestream Chat and Names
 
-> [!NOTE]
-> **Versions 1.1.0.1 and 1.2.0.1** — chat comments are in `language/lang_*.txt`.
-> `livestream.json` only exists in versions 1.4.0.4, 1.4.0.5, and 1.4.0.6.
+For version **1.5.0.10**, these files are in the same language folder:
 
-1. Open `dialogue/` → your language folder → `livestream.json`.
+```text
+language/<Language>/livestream.json
+language/<Language>/names.json
+```
+
+1. Open your language folder and choose `livestream.json`.
 2. Edit chat comments the same way as dialogue files (respect JSON quotes and commas).
-3. Save and reload language in-game to apply.
+3. Save the file.
+4. Switch the language away and back to apply the changes.
+
+`names.json` contains the names used for generated characters and can be edited in the same way.
 
 ---
 
 ## 4. Adding a New Language
 
-1. Copy `language/lang_english.txt` and rename it to `language/lang_yourlanguage.txt`.
-2. The **first line** of the file must be the display name shown in the selection menu (e.g. `Deutsch`, `Français`, `My Language`).
-3. Translate each line below it.
-4. Restart the game — your language will appear in the selection list automatically.
+1. Copy the whole `language/English (US)/` folder and rename the copy to your language name, for example `language/Deutsch/`.
+2. The folder name is shown in the selection menu and saved as the language ID.
+3. Translate `lang.txt`. Keep the original line order and line count; the first line is the language title shown in-game.
+4. Translate all `dialogue_*.json` files, `livestream.json`, and `names.json` in the same folder.
+5. Restart the game — any folder under `language/` that contains `lang.txt` appears in the selection list automatically.
+6. Select the language once; the choice is stored in `save_data.sav` and restored on the next launch.
 
-For versions **1.4.x**, also:
-- Create a folder `dialogue/xx/` (where `xx` is your two-letter language code)
-- Copy all `.json` files from `dialogue/en/` into it
-- Translate the strings in those files
+> Do not rename the language folder after selecting it unless you are prepared to select the language again. The saved language ID is the folder name.
 
 ---
 
